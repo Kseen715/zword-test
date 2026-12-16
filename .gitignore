@@ -1,0 +1,7 @@
+bin/
+out/
+vendor/
+target/
+.zword/
+__pycache__/
+.ruff_cache/
