@@ -8,6 +8,9 @@ mkdir -p out/ghidra out/zword out/project out/store
 
 for bin in bin/stripped/*; do
     name=${bin##*/}
+    # wasm has its own zword commands and no Ghidra processor: handled apart.
+    case $name in *.wasm) continue ;; esac
+
     /usr/bin/time -v -o "out/zword/$name.time" \
         zword sweep-export "$bin" --store "out/store/$name" \
         --output "out/zword/$name.tsv" >"out/zword/$name.log" 2>&1

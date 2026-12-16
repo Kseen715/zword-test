@@ -8,7 +8,7 @@ th { text-align: left; }
 th:first-child { width: 26%; }
 pre { font-size: 12px; line-height: 1.4; margin: 0; overflow: auto;
       max-height: 40rem; }
-</style><h1>Real code, Ghidra, zword</h1><p>Stripped -O2 binaries. "Run" is the recompiled text against the original machine code.</p><nav><a href="#c.elf-crc32c_update">c.elf crc32c_update</a> <a href="#c.elf-parse_duration">c.elf parse_duration</a> <a href="#c.elf-vm_run">c.elf vm_run</a> <a href="#c.elf-table_put">c.elf table_put</a> <a href="#c.elf-sort_items">c.elf sort_items</a> <a href="#c.elf-variance">c.elf variance</a> <a href="#c.elf-pack_record">c.elf pack_record</a> <a href="#c.exe-crc32c_update">c.exe crc32c_update</a> <a href="#c.exe-parse_duration">c.exe parse_duration</a> <a href="#c.exe-vm_run">c.exe vm_run</a> <a href="#c.exe-table_put">c.exe table_put</a> <a href="#c.exe-sort_items">c.exe sort_items</a> <a href="#c.exe-variance">c.exe variance</a> <a href="#c.exe-pack_record">c.exe pack_record</a> <a href="#cpp.elf-total_area">cpp.elf total_area</a> <a href="#cpp.elf-ring_push">cpp.elf ring_push</a> <a href="#cpp.elf-ring_drain">cpp.elf ring_drain</a> <a href="#cpp.elf-json_port">cpp.elf json_port</a> <a href="#cpp.elf-top_word">cpp.elf top_word</a> <a href="#cpp.elf-weighted_sum">cpp.elf weighted_sum</a> <a href="#cpp.exe-total_area">cpp.exe total_area</a> <a href="#cpp.exe-ring_push">cpp.exe ring_push</a> <a href="#cpp.exe-ring_drain">cpp.exe ring_drain</a> <a href="#cpp.exe-json_port">cpp.exe json_port</a> <a href="#cpp.exe-top_word">cpp.exe top_word</a> <a href="#cpp.exe-weighted_sum">cpp.exe weighted_sum</a> <a href="#rust.elf-expr_eval">rust.elf expr_eval</a> <a href="#rust.elf-fletcher32">rust.elf fletcher32</a> <a href="#rust.elf-collatz_peak">rust.elf collatz_peak</a> <a href="#rust.elf-month_days">rust.elf month_days</a> <a href="#rust.elf-encode_all">rust.elf encode_all</a> <a href="#rust.elf-config_port">rust.elf config_port</a> <a href="#rust.elf-digest_hex">rust.elf digest_hex</a> <a href="#rust.exe-expr_eval">rust.exe expr_eval</a> <a href="#rust.exe-fletcher32">rust.exe fletcher32</a> <a href="#rust.exe-collatz_peak">rust.exe collatz_peak</a> <a href="#rust.exe-month_days">rust.exe month_days</a> <a href="#rust.exe-encode_all">rust.exe encode_all</a> <a href="#rust.exe-config_port">rust.exe config_port</a> <a href="#rust.exe-digest_hex">rust.exe digest_hex</a> </nav><h2 id="c.elf-crc32c_update">crc32c_update, c.elf, 0x401ba0</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP uint32_t crc32c_update(uint32_t crc, const uint8_t* data, size_t len) {
+</style><h1>Real code, Ghidra, zword</h1><p>Stripped -O2 binaries. "Run" is the recompiled text against the original machine code.</p><nav><a href="#c.elf-crc32c_update">c.elf crc32c_update</a> <a href="#c.elf-parse_duration">c.elf parse_duration</a> <a href="#c.elf-vm_run">c.elf vm_run</a> <a href="#c.elf-table_put">c.elf table_put</a> <a href="#c.elf-sort_items">c.elf sort_items</a> <a href="#c.elf-variance">c.elf variance</a> <a href="#c.elf-pack_record">c.elf pack_record</a> <a href="#c.exe-crc32c_update">c.exe crc32c_update</a> <a href="#c.exe-parse_duration">c.exe parse_duration</a> <a href="#c.exe-vm_run">c.exe vm_run</a> <a href="#c.exe-table_put">c.exe table_put</a> <a href="#c.exe-sort_items">c.exe sort_items</a> <a href="#c.exe-variance">c.exe variance</a> <a href="#c.exe-pack_record">c.exe pack_record</a> <a href="#cpp.elf-total_area">cpp.elf total_area</a> <a href="#cpp.elf-ring_push">cpp.elf ring_push</a> <a href="#cpp.elf-ring_drain">cpp.elf ring_drain</a> <a href="#cpp.elf-json_port">cpp.elf json_port</a> <a href="#cpp.elf-top_word">cpp.elf top_word</a> <a href="#cpp.elf-weighted_sum">cpp.elf weighted_sum</a> <a href="#cpp.exe-total_area">cpp.exe total_area</a> <a href="#cpp.exe-ring_push">cpp.exe ring_push</a> <a href="#cpp.exe-ring_drain">cpp.exe ring_drain</a> <a href="#cpp.exe-json_port">cpp.exe json_port</a> <a href="#cpp.exe-top_word">cpp.exe top_word</a> <a href="#cpp.exe-weighted_sum">cpp.exe weighted_sum</a> <a href="#rust.elf-expr_eval">rust.elf expr_eval</a> <a href="#rust.elf-fletcher32">rust.elf fletcher32</a> <a href="#rust.elf-collatz_peak">rust.elf collatz_peak</a> <a href="#rust.elf-month_days">rust.elf month_days</a> <a href="#rust.elf-encode_all">rust.elf encode_all</a> <a href="#rust.elf-config_port">rust.elf config_port</a> <a href="#rust.elf-digest_hex">rust.elf digest_hex</a> <a href="#rust.exe-expr_eval">rust.exe expr_eval</a> <a href="#rust.exe-fletcher32">rust.exe fletcher32</a> <a href="#rust.exe-collatz_peak">rust.exe collatz_peak</a> <a href="#rust.exe-month_days">rust.exe month_days</a> <a href="#rust.exe-encode_all">rust.exe encode_all</a> <a href="#rust.exe-config_port">rust.exe config_port</a> <a href="#rust.exe-digest_hex">rust.exe digest_hex</a> <a href="#obf.elf-obf_checksum">obf.elf obf_checksum</a> <a href="#obf.elf-obf_classify">obf.elf obf_classify</a> <a href="#obf.elf-obf_decode">obf.elf obf_decode</a> <a href="#obf.exe-obf_checksum">obf.exe obf_checksum</a> <a href="#obf.exe-obf_classify">obf.exe obf_classify</a> <a href="#obf.exe-obf_decode">obf.exe obf_decode</a> </nav><h2 id="c.elf-crc32c_update">crc32c_update, c.elf, 0x401ba0</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP uint32_t crc32c_update(uint32_t crc, const uint8_t* data, size_t len) {
     crc = ~crc;
     while (len--) {
         crc ^= *data++;
@@ -3811,7 +3811,7 @@ LAB_0021b526:
 <h2 id="rust.elf-month_days">month_days, rust.elf, 0x21b530</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>extern &quot;C&quot; fn month_days(month: usize, leap: bool) -&gt; u32 {
     const DAYS: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     DAYS[month - 1] + (leap &amp;&amp; month == 2) as u32
-}</pre></td><td><p>Status: complete. Run: equal 0 of 20000, stopped 0, crashed 0</p><pre>int FUN_0021b530(long param_1,byte param_2)
+}</pre></td><td><p>Status: complete. Run: not run: an address is printed as a string literal</p><pre>int FUN_0021b530(long param_1,byte param_2)
 
 {
   code *pcVar1;
@@ -4649,7 +4649,7 @@ uint64_t sub_1400081e0(uint16_t *rcx, uint64_t rdx) {
 <h2 id="rust.exe-month_days">month_days, rust.exe, 0x1400082a0</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>extern &quot;C&quot; fn month_days(month: usize, leap: bool) -&gt; u32 {
     const DAYS: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     DAYS[month - 1] + (leap &amp;&amp; month == 2) as u32
-}</pre></td><td><p>Status: complete. Run: equal 0 of 20000, stopped 0, crashed 0</p><pre>int FUN_1400082a0(longlong param_1,byte param_2)
+}</pre></td><td><p>Status: complete. Run: not run: an address is printed as a string literal</p><pre>int FUN_1400082a0(longlong param_1,byte param_2)
 
 {
   code *pcVar1;
@@ -5033,4 +5033,445 @@ uint64_t sub_140007db0(uint64_t rcx, uint64_t rdx, size_t r8) {
     *(uint32_t*)(rsp - 0x12c) = __byte_swap_lane_bits32_32(*(uint32_t*)(rsp - 0x12c));
     sub_140002a20(rcx, rsp - 0x148, rsp - 0x128, v8) /* arguments inferred */;
     return rcx;
+}</pre></td></tr></table>
+<h2 id="obf.elf-obf_checksum">obf_checksum, obf.elf, 0x4012d0</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP uint32_t obf_checksum(const uint8_t* data, size_t len) {
+    uint32_t hash = 0x811c9dc5u;
+    size_t index = 0;
+    // volatile so -O2 keeps the dispatcher: a real flattened control flow.
+    volatile int state = 1;
+
+    while (state) {
+        switch (state) {
+            case 1:
+                state = index &lt; len ? 2 : 0;
+                break;
+            case 2:
+                if (opaque_true(hash)) {
+                    hash = mba_xor(hash, data[index]);
+                    state = 3;
+                } else {
+                    hash = ~hash;  // dead: opaque_true is always true
+                    state = 3;
+                }
+                break;
+            case 3:
+                hash = mba_add(hash * 16777619u, index &amp; 0xff);
+                index++;
+                state = 1;
+                break;
+        }
+    }
+    return hash;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint FUN_004012d0(long param_1,ulong param_2)
+
+{
+  char cVar1;
+  char cVar2;
+  uint uVar3;
+  ulong uVar4;
+  uint uVar5;
+  
+  uVar4 = 0;
+  uVar5 = 0x811c9dc5;
+  cVar2 = &#x27;\x01&#x27;;
+  cVar1 = &#x27;\x01&#x27;;
+  while (cVar2 != &#x27;\0&#x27;) {
+    if (cVar1 == &#x27;\x02&#x27;) {
+      if (((uVar5 - 1) * uVar5 &amp; 1) == 0) {
+        cVar2 = &#x27;\x03&#x27;;
+        uVar5 = uVar5 ^ *(byte *)(param_1 + uVar4);
+        cVar1 = cVar2;
+      }
+      else {
+        cVar2 = &#x27;\x03&#x27;;
+        uVar5 = ~uVar5;
+        cVar1 = cVar2;
+      }
+    }
+    else if (cVar1 == &#x27;\x03&#x27;) {
+      uVar3 = (uint)uVar4 &amp; 0xff;
+      cVar2 = &#x27;\x01&#x27;;
+      uVar4 = uVar4 + 1;
+      uVar5 = (uVar3 ^ uVar5 * 0x1000193) + (uVar3 &amp; uVar5 * 0x1000193) * 2;
+      cVar1 = cVar2;
+    }
+    else {
+      cVar2 = cVar1;
+      if (cVar1 == &#x27;\x01&#x27;) {
+        cVar2 = uVar4 &lt; param_2;
+        cVar1 = (uVar4 &lt; param_2) * &#x27;\x02&#x27;;
+      }
+    }
+  }
+  return uVar5;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint64_t sub_4012d0(uint8_t *rdi, uint64_t rsi) {
+    uint32_t local_4;
+    local_4 = 1;
+    uint64_t v1 = 0;
+    uint64_t v2 = 0x811c9dc5;
+    while (local_4 != 0) {
+        while (true) {
+            if (local_4 == 2) {
+                uint32_t v3 = v2;
+                if ((((v2 - 1) * v3) &amp; 1) != 0) {
+                    local_4 = 3;
+                    v2 = v3 ^ 0xffffffff;
+                    break;
+                }
+                local_4 = 3;
+                v2 = v3 ^ rdi[v1];
+                break;
+            }
+            if (local_4 == 3) {
+                uint32_t v4 = v2 * 0x1000193;
+                uint32_t v5 = (uint8_t)v1;
+                local_4 = 1;
+                v1 = v1 + 1;
+                v2 = (v5 ^ v4) + (v5 &amp; v4) * 2;
+                break;
+            }
+            if (local_4 != 1) break;
+            uint32_t v6 = v1 &lt; rsi;
+            local_4 = v6 + v6;
+            if (local_4 == 0) return (uint32_t)v2;
+        }
+    }
+    return (uint32_t)v2;
+}</pre></td></tr></table>
+<h2 id="obf.elf-obf_classify">obf_classify, obf.elf, 0x401380</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP int obf_classify(int32_t value) {
+    int bucket = 0;
+    uint32_t v = (uint32_t)value;
+
+    for (int round = 0; round &lt; 3; round++) {
+        if (opaque_true(v + round)) {
+            if (value &lt; 0) {
+                bucket = mba_add(bucket, 1);
+            } else if (value == 0) {
+                bucket = mba_add(bucket, 10);
+            } else {
+                bucket = mba_add(bucket, 100);
+            }
+        }
+        v = mba_xor(v, 0x5bd1e995u);
+    }
+    return bucket;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint FUN_00401380(uint param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar2 = 0;
+  uVar1 = 0;
+  uVar3 = param_1;
+LAB_0040138d:
+  do {
+    while (((iVar2 + uVar3 + -1) * (iVar2 + uVar3) &amp; 1) != 0) {
+LAB_004013ad:
+      iVar2 = iVar2 + 1;
+      uVar3 = uVar3 ^ 0x5bd1e995;
+      if (iVar2 == 3) {
+        return uVar1;
+      }
+    }
+    if (-1 &lt; (int)param_1) {
+      if (param_1 == 0) {
+        uVar1 = (uVar1 ^ 10) + (uVar1 &amp; 10) * 2;
+        goto LAB_004013ad;
+      }
+      iVar2 = iVar2 + 1;
+      uVar3 = uVar3 ^ 0x5bd1e995;
+      uVar1 = (uVar1 ^ 100) + (uVar1 &amp; 100) * 2;
+      if (iVar2 == 3) {
+        return uVar1;
+      }
+      goto LAB_0040138d;
+    }
+    iVar2 = iVar2 + 1;
+    uVar3 = uVar3 ^ 0x5bd1e995;
+    uVar1 = (uVar1 ^ 1) + (uVar1 &amp; 1) * 2;
+    if (iVar2 == 3) {
+      return uVar1;
+    }
+  } while( true );
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint64_t sub_401380(uint32_t rdi) {
+    uint32_t v5;
+    uint64_t v1 = rdi;
+    uint64_t v2 = 0;
+    uint64_t v3 = 0;
+    while (true) {
+        uint32_t v4 = v2 + v1;
+        if ((((v4 - 1) * v4) &amp; 1) != 0) {
+            v5 = v2;
+            v2 = v5 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            if (v5 != 2) continue;
+            return v3;
+        }
+        uint32_t v6 = v3;
+        if ((int32_t)rdi &lt; 0) {
+            uint32_t v7 = v2;
+            v2 = v7 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            v3 = (v6 ^ 1) + (v6 &amp; 1) * 2;
+            if (v7 == 2) return v3;
+        } else if (rdi != 0) {
+            uint32_t v8 = v2;
+            v2 = v8 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            v3 = (v6 ^ 0x64) + (v6 &amp; 0x64) * 2;
+            if (v8 == 2) return v3;
+        } else {
+            v3 = (v6 ^ 0xa) + (v6 &amp; 0xa) * 2;
+            v5 = v2;
+            v2 = v5 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            if (v5 == 2) return v3;
+        }
+    }
+}</pre></td></tr></table>
+<h2 id="obf.elf-obf_decode">obf_decode, obf.elf, 0x401400</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP int obf_decode(char* out, size_t cap) {
+    // &quot;reverse&quot; xor 0x42, decoded at runtime so the plain string is not in
+    // the binary.
+    static const uint8_t cipher[] = {0x30, 0x27, 0x34, 0x27, 0x30, 0x31, 0x27};
+    size_t count = sizeof cipher;
+    if (cap &lt;= count) return -1;
+
+    for (size_t i = 0; i &lt; count; i++) out[i] = (char)(cipher[i] ^ 0x42);
+    out[count] = 0;
+    return (int)count;
+}</pre></td><td><p>Status: complete. Run: compared by reading</p><pre>undefined8 FUN_00401400(undefined8 *param_1,ulong param_2)
+
+{
+  if (param_2 &lt; 8) {
+    return 0xffffffff;
+  }
+  *param_1 = 0x65737265766572;
+  return 7;
+}</pre></td><td><p>Status: complete. Run: compared by reading</p><pre>uint64_t sub_401400(void *rdi, uint64_t rsi) {
+    if (rsi &lt;= 7) return 0xffffffff;
+    *(uint64_t*)rdi = 0x65737265766572;
+    return 7;
+}</pre></td></tr></table>
+<h2 id="obf.exe-obf_checksum">obf_checksum, obf.exe, 0x140001480</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP uint32_t obf_checksum(const uint8_t* data, size_t len) {
+    uint32_t hash = 0x811c9dc5u;
+    size_t index = 0;
+    // volatile so -O2 keeps the dispatcher: a real flattened control flow.
+    volatile int state = 1;
+
+    while (state) {
+        switch (state) {
+            case 1:
+                state = index &lt; len ? 2 : 0;
+                break;
+            case 2:
+                if (opaque_true(hash)) {
+                    hash = mba_xor(hash, data[index]);
+                    state = 3;
+                } else {
+                    hash = ~hash;  // dead: opaque_true is always true
+                    state = 3;
+                }
+                break;
+            case 3:
+                hash = mba_add(hash * 16777619u, index &amp; 0xff);
+                index++;
+                state = 1;
+                break;
+        }
+    }
+    return hash;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint FUN_140001480(longlong param_1,ulonglong param_2)
+
+{
+  char cVar1;
+  char cVar2;
+  uint uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  
+  uVar5 = 0;
+  uVar4 = 0x811c9dc5;
+  cVar2 = &#x27;\x01&#x27;;
+  cVar1 = &#x27;\x01&#x27;;
+  while (cVar2 != &#x27;\0&#x27;) {
+    if (cVar1 == &#x27;\x02&#x27;) {
+      if (((uVar4 - 1) * uVar4 &amp; 1) == 0) {
+        cVar2 = &#x27;\x03&#x27;;
+        uVar4 = uVar4 ^ *(byte *)(param_1 + uVar5);
+        cVar1 = cVar2;
+      }
+      else {
+        cVar2 = &#x27;\x03&#x27;;
+        uVar4 = ~uVar4;
+        cVar1 = cVar2;
+      }
+    }
+    else if (cVar1 == &#x27;\x03&#x27;) {
+      uVar3 = (uint)uVar5 &amp; 0xff;
+      cVar2 = &#x27;\x01&#x27;;
+      uVar5 = uVar5 + 1;
+      uVar4 = (uVar3 ^ uVar4 * 0x1000193) + (uVar3 &amp; uVar4 * 0x1000193) * 2;
+      cVar1 = cVar2;
+    }
+    else {
+      cVar2 = cVar1;
+      if (cVar1 == &#x27;\x01&#x27;) {
+        cVar2 = uVar5 &lt; param_2;
+        cVar1 = (uVar5 &lt; param_2) * &#x27;\x02&#x27;;
+      }
+    }
+  }
+  return uVar4;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint64_t sub_140001480(uint8_t *rcx, uint64_t rdx) {
+    uint32_t local_c;
+    local_c = 1;
+    uint64_t v1 = 0;
+    uint64_t v2 = 0x811c9dc5;
+    while (local_c != 0) {
+        while (true) {
+            if (local_c == 2) {
+                uint32_t v3 = v2;
+                if ((((v2 - 1) * v3) &amp; 1) != 0) {
+                    local_c = 3;
+                    v2 = v3 ^ 0xffffffff;
+                    break;
+                }
+                local_c = 3;
+                v2 = v3 ^ rcx[v1];
+                break;
+            }
+            if (local_c == 3) {
+                uint32_t v4 = v2 * 0x1000193;
+                uint32_t v5 = (uint8_t)v1;
+                local_c = 1;
+                v1 = v1 + 1;
+                v2 = (v5 ^ v4) + (v5 &amp; v4) * 2;
+                break;
+            }
+            if (local_c != 1) break;
+            uint32_t v6 = v1 &lt; rdx;
+            local_c = v6 + v6;
+            if (local_c == 0) return (uint32_t)v2;
+        }
+    }
+    return (uint32_t)v2;
+}</pre></td></tr></table>
+<h2 id="obf.exe-obf_classify">obf_classify, obf.exe, 0x140001540</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP int obf_classify(int32_t value) {
+    int bucket = 0;
+    uint32_t v = (uint32_t)value;
+
+    for (int round = 0; round &lt; 3; round++) {
+        if (opaque_true(v + round)) {
+            if (value &lt; 0) {
+                bucket = mba_add(bucket, 1);
+            } else if (value == 0) {
+                bucket = mba_add(bucket, 10);
+            } else {
+                bucket = mba_add(bucket, 100);
+            }
+        }
+        v = mba_xor(v, 0x5bd1e995u);
+    }
+    return bucket;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint FUN_140001540(uint param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar2 = 0;
+  uVar1 = 0;
+  uVar3 = param_1;
+  do {
+    if (((iVar2 + uVar3 + -1) * (iVar2 + uVar3) &amp; 1) == 0) {
+      if ((int)param_1 &lt; 0) {
+        uVar1 = (uVar1 ^ 1) + (uVar1 &amp; 1) * 2;
+      }
+      else if (param_1 == 0) {
+        uVar1 = (uVar1 ^ 10) + (uVar1 &amp; 10) * 2;
+      }
+      else {
+        uVar1 = (uVar1 ^ 100) + (uVar1 &amp; 100) * 2;
+      }
+    }
+    uVar3 = uVar3 ^ 0x5bd1e995;
+    iVar2 = iVar2 + 1;
+  } while (iVar2 != 3);
+  return uVar1;
+}</pre></td><td><p>Status: complete. Run: equal 20000 of 20000, stopped 0, crashed 0</p><pre>uint64_t sub_140001540(uint32_t rcx) {
+    uint32_t v5;
+    uint64_t v1 = rcx;
+    uint64_t v2 = 0;
+    uint64_t v3 = 0;
+    while (true) {
+        uint32_t v4 = v2 + v1;
+        if ((((v4 - 1) * v4) &amp; 1) != 0) {
+            v5 = v2;
+            v2 = v5 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            if (v5 != 2) continue;
+            return v3;
+        }
+        uint32_t v6 = v3;
+        if ((int32_t)rcx &lt; 0) {
+            uint32_t v7 = v2;
+            v2 = v7 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            v3 = (v6 ^ 1) + (v6 &amp; 1) * 2;
+            if (v7 == 2) return v3;
+        } else if (rcx != 0) {
+            uint32_t v8 = v2;
+            v2 = v8 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            v3 = (v6 ^ 0x64) + (v6 &amp; 0x64) * 2;
+            if (v8 == 2) return v3;
+        } else {
+            v3 = (v6 ^ 0xa) + (v6 &amp; 0xa) * 2;
+            v5 = v2;
+            v2 = v5 + 1;
+            v1 = (uint32_t)v1 ^ 0x5bd1e995;
+            if (v5 == 2) return v3;
+        }
+    }
+}</pre></td></tr></table>
+<h2 id="obf.exe-obf_decode">obf_decode, obf.exe, 0x1400015c0</h2><table><tr><th>Real code</th><th>Ghidra 12.2</th><th>zword 0.2.3</th></tr><tr><td><pre>KEEP int obf_decode(char* out, size_t cap) {
+    // &quot;reverse&quot; xor 0x42, decoded at runtime so the plain string is not in
+    // the binary.
+    static const uint8_t cipher[] = {0x30, 0x27, 0x34, 0x27, 0x30, 0x31, 0x27};
+    size_t count = sizeof cipher;
+    if (cap &lt;= count) return -1;
+
+    for (size_t i = 0; i &lt; count; i++) out[i] = (char)(cipher[i] ^ 0x42);
+    out[count] = 0;
+    return (int)count;
+}</pre></td><td><p>Status: complete. Run: compared by reading</p><pre>undefined8 FUN_1400015c0(longlong param_1,ulonglong param_2)
+
+{
+  longlong lVar1;
+  
+  if (param_2 &lt; 8) {
+    return 0xffffffff;
+  }
+  lVar1 = 0;
+  do {
+    *(byte *)(param_1 + lVar1) = (&amp;DAT_14000a044)[lVar1] ^ 0x42;
+    lVar1 = lVar1 + 1;
+  } while (lVar1 != 7);
+  *(undefined1 *)(param_1 + 7) = 0;
+  return 7;
+}</pre></td><td><p>Status: complete. Run: compared by reading</p><pre>uint64_t sub_1400015c0(uint64_t rcx, uint64_t rdx) {
+    uint64_t v2;
+    if (rdx &lt;= 7) return 0xffffffff;
+    uint64_t v1 = 0;
+    while (true) {
+        *(uint8_t*)(rcx + v1) = *(uint8_t*)(v1 + 0x14000a044) ^ 0x42;
+        v2 = v1 + 1;
+        if (v1 == 6) break;
+        v1 = v2;
+    }
+    *(uint8_t*)(rcx + 7) = 0;
+    return v2;
 }</pre></td></tr></table></html>

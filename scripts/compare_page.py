@@ -9,6 +9,7 @@ SOURCES = {
     "c": "samples/c/main.c",
     "cpp": "samples/cpp/main.cpp",
     "rust": "samples/rust/src/main.rs",
+    "obf": "samples/obf/main.c",
 }
 STYLE = """
 :root { color-scheme: light dark; }
@@ -35,8 +36,13 @@ def source(language: str, name: str) -> str:
 
 
 def verdicts() -> dict[tuple[str, str, str], str]:
-    rows = (ROOT / "out/recheck.txt").read_text().splitlines()
-    return {tuple(r.split()[:3]): r.split(maxsplit=3)[3] for r in rows}
+    """Each result row starts with binary, name and tool; skip stray lines."""
+    found = {}
+    for row in (ROOT / "out/recheck.txt").read_text().splitlines():
+        fields = row.split(maxsplit=3)
+        if len(fields) == 4 and fields[2] in ("ghidra", "zword"):
+            found[tuple(fields[:3])] = fields[3]
+    return found
 
 
 def cell(binary: str, name: str, tool, address: int, checked: dict) -> str:

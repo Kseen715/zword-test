@@ -21,7 +21,9 @@ STACK_LOCAL = (
 LINKED = ("crc32c_update", "mz_compress2")
 # The PE's fprintf and its stream getter carry no useful symbol.
 PE_FPRINTF, PE_IOB = "140012c70", "14001a110"
-SKIPPED = {"json_port", "top_word", "config_port", "digest_hex"}
+SKIPPED = {
+    "json_port", "top_word", "config_port", "digest_hex", "obf_decode",
+}  # fmt: skip
 DOUBLE_RESULT = {"variance", "total_area"}
 NO_RESULT = {"sort_items", "encode_all", "expr_eval"}
 C_FLAGS = ['-O0', '-std=gnu17', '-w', '-fwrapv', '-fno-strict-aliasing',

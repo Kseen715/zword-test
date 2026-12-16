@@ -293,6 +293,28 @@ static int test_expr_eval(void) {
            (a.failed ? a.error == b.error : a.value == b.value);
 }
 
+static int test_obf_checksum(void) {
+    typedef uint32_t (*F)(const uint8_t*, size_t);
+    uint8_t data[32];
+    fill(data, sizeof data);
+    size_t size = next(33);
+    return CALL(F, original, data, size) == CALL(F, decompiled, data, size);
+}
+
+static int test_obf_classify(void) {
+    typedef int (*F)(int32_t);
+    int32_t value = (int32_t)next(UINT32_MAX) - (int32_t)next(UINT32_MAX);
+    return CALL(F, original, value) == CALL(F, decompiled, value);
+}
+
+static int test_obf_decode(void) {
+    typedef int (*F)(char*, size_t);
+    char a[16] = {0}, b[16] = {0};
+    size_t cap = next(17);
+    return CALL(F, original, a, cap) == CALL(F, decompiled, b, cap) &&
+           !memcmp(a, b, sizeof a);
+}
+
 int main(int argc, char** argv) {
     volatile int equal = 0, stopped = 0, crashed = 0;
     if (argc != 2) return 2;

@@ -8,7 +8,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BINARIES = ["c.elf", "c.exe", "cpp.elf", "cpp.exe", "rust.elf", "rust.exe"]
+BINARIES = [
+    "c.elf", "c.exe", "cpp.elf", "cpp.exe", "rust.elf", "rust.exe",
+    "obf.elf", "obf.exe",
+]  # fmt: skip
 TOOLS = ["ghidra", "zword"]
 TARGETS = {
     'c': [
@@ -23,6 +26,7 @@ TARGETS = {
         'expr_eval', 'fletcher32', 'collatz_peak', 'month_days',
         'encode_all', 'config_port', 'digest_hex',
     ],
+    'obf': ['obf_checksum', 'obf_classify', 'obf_decode'],
 }  # fmt: skip
 
 
